@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1 , viewport-fit=covern ">
+        <title> I HAVE SOMETHING TO ASK YOU 💕</title>
+        <link rel="preconnect"  href="https://googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital.wght@0,500;1,500&display=swap">
+
+        <style>
+            :root{
+                -bg1:#ffe9ef;-bg2:#ffc4d6;-ink:#4a1030;-soft:#8a3a5c;-card:rgba(255,255,255,.62);
+                -line:rgba(224,36,94,.25);-accent:#e0245e;-accent2:#ff7aa2;-gold:#c98a 1a;color-scheme: light;
+                box-sizing: border-box;padding-top: env(safe-area-inset-top,0px);padding-bottom: env(safe-area-inset-bottom,0px);
+            }
+            
+            @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+                -bg1:#2a0a1c;-bg2:#5a1538;-ink:#ffe8f0;-soft:#8a3a5c;-card:rgba(255,255,255,.07);
+                -line:rgba(255,122,162,.3);-accent:#ff4d85;-accent2:#ff9bbb;-gold:#f5c76b;color-scheme: dark;
+            }
+            :root[data-theme="dark"]{
+                -bg1:#2a0a1c;-bg2:#5a1538;ink:#ffe8f0;-soft:#f3a9c4;-card:rgba(255,255,255,.07);
+                -line:rgba(255,122,162,.3);-accent:#ff4d85;-accent2:#ff9bbb;-gold:#f5c76b;color-scheme: dark;
+                html{height: 100%;scroll-padding: env(safe-area-inset-top,0px);}
+                body{height:100%;margin: 0;overflow:hidden;color:var(-ink);background:radial-gradient(circle at 30% 20%,var(-bg2),var(-bg1)70%);
+                background-color: var(-bg1);font-family: "Playfair Display",Georgia,"Times New Roman",serif;
+                }}
+                body::before{content:"";position:fixed;inset:0 0 auto; height:env(safe-area-inset-top,0px);z-index:10}
+                .fall{position:fixed;bottom:-12vh;pointer-events: none;opacity: .55;z-index: 0;animation: rise linear infinite;}
+                @keyframes rise{to{transform:translateY(-125vh) rotate(35deg);opacity:0;}}
+                main{position:relative;z-index:1;height:100%;display:grid;place-items:center;padding:20px;box-sizing:border-box}
+                .scr{display: none;width: min(520px,100%);text-align: center;flex-direction: column;align-items: center;gap: 22px;}
+                .scr.on{display: flex; animation: in .7s ease both;}
+                @keyframes in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+                .script{font-family: "Dancing Script", "Brush Script MT",cursive;font-weight: 700;color:var(-accent);line-height: 1.05;}
+                h1{margin:0;font-size:clamp(2.6rem,11vw,4.4rem)}
+                p{margin:0;font-size:clamp(1.05rem,4.2vw,1.3rem);line-height:1.65;color:var(-soft);font-style:italic;}
+                .big{font-size:clamp(1.15rem,4.6vw,1.45rem);color:var(-ink)}
+                .card{background:var(-card);border-radius: 28px;padding:28px 24px;width:100%;box-sizing: border-box;backdrop-filter:blur(10px);min-height:230px; display:flex;flex-direction:column;justify-content:center;gap:15px;}
+                .card p.ln{opacity:0;transform:translate(8px);transition:.8s;}
+                .card p.ln.show{opacity:1;transform: none;color:var(-ink)}
+                button{font:inherit;cursor:pointer;border:0;border-radius: 999px;padding:14px 30px;font-size:1.1rem;font-weight:500;color:#fff;background:linear-gradient(135deg,var(-accent),var(-accent2));box-shadow: 0 8px 24px -8px var(-accent);
+                transition: transform .2s,box-shadow .2s;}
+                button:hover{transform:translateY(-2px)}
+                button.focus-visible{outline:3px solid var(-gold);outline-offset:3px solid}
+                button.ghost{background:transparent;color:var(-soft);box-shadow:none;border:1px solid var(-line)}
+                .heart{font-size:clamp(5rem,26vw,8rem);line-height: 1;animation: beat 1.4s ease-in-out infinite;filter:drop-shadow(0 10px 24px var(-accent))}
+                @keyframes beat {0% 100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+                .row{display:flex;gap:18px;align-items: center;justify-content:center;flex-wrap:wrap;min-height:90px}
+                #yes{transition:transform .25s}
+                #no{position:relative}
+                #no.run{position:fixed;z-index: 5;transition:left .25s,top .25s}
+                .sig{font-size:1.9rem}
+                @media (prefers-reduced-motion: reduce){.fall,.heart{animation:none}.scr.on{animation:none}}
+
+
+            
+
+        
+        }
+        </style>
+
+        <body>
+
+            <main>
+
+                <section class="scr on" id="s1">
+
+                    <div class="heart" aria-hidden="true">💌</div>
+                    <h1 class="script" id="hey" ></h1>
+                    <p> I just made something just for you . It won't take much of your Time I promise, Just take a look</p>
+                    <button id="open">Open it</button>
+                </section>
+
+                <section class="scr" id="s2" >
+
+                    <div class="card" id="lines" aria-live="polite" >
+
+                        <button id="next">Continue</button>
+
+                    </div>
+                </section>
+
+                <section class="scr" id="s3">
+                    <div class="heart" aria-hidden="true" style="font-size:clamp(3.5rem,18vw,5.5rem)">❤️</div>
+                    <h1 class="script" id="q"></h1>
+                    <p>(Choose wisely 😏)</p>
+
+                    <div class="row">
+                        <button id="yes">Yes</button>
+                        <button id="no" class="ghost">No</button>
+                    </div>
+                </section>
+
+                <section class="scr" id="s4">
+
+                    <div class="heart" aria-hidden="true">🥰</div>
+
+                    <h1 class="script" > She Said Yes!</h1>
+                    <p class="big" id="win"></p>
+                    <div class="script sig" id="sig"></div>
+                    <clas="row" style="min-height: 0;">
+                    <button id="more">More Hearts</button>
+                    <button id="tell" class="ghost" style="display:none">Tell me you said Yes</button>
+                </div>
+                </section>
+            </main>
+
+            <script>
+                const CFG= {
+                    her:"Rita",
+                    me : "David Juma",
+                    whatsapp:"25417879193",
+                    question: "Will you be mine?",
+                    lines: [
+                        "From the very First time we talked during speed dating , I have felt different since that day",
+                        "Your presence during ordinary club meetings makes them my favourite ones ",
+                        "I always think about your warm smile more than I would ever admit ",
+                        "So I built this , since I couldn't get the courage to confess my feelings face to face due to anxiety."
+                    ],
+
+                    noText:[
+                        "No","Aree you sure?",
+                        "Really sure?","Think again 🥲",
+                        "Pretty please?",
+                        "You are breaking my heart💔",
+                        "Last chance...",
+                         "Just say yes 🥹"
+                    ],
+
+                    win:"You just made me the more happy than I have ever been. I promise to always make effort to put that beautiful warm smile on your face every time we are together."
+
+                };
+
+                const $=id=>document.getElementById(id);
+                const show = id =>{document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');};
+
+              // floating hearts
+['💗','❤️','💕','💖','🌹'].forEach((h, k) => { for (let i = 0; i < 5; i++) {
+  const e = document.createElement('span'); e.className = 'fall'; e.textContent = h;
+  e.style.cssText = `left:${Math.random()*96}vw;font-size:${14+Math.random()*26}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*16}s`;
+  document.body.appendChild(e); } });
+
+$('hey').textContent = `Hey ${CFG.her}…`;
+$('q').textContent = CFG.question;
+$('win').textContent = CFG.win;
+$('sig').textContent = `Forever yours, ${CFG.me}`;
+
+// screen 1 -> 2
+$('open').onclick = () => { show('s2'); revealNext(); };
+let li = 0;
+const box = $('lines');
+CFG.lines.forEach(t => { const p = document.createElement('p'); p.className = 'ln big'; p.textContent = t; box.appendChild(p); });
+function revealNext() {
+  const ps = box.querySelectorAll('.ln');
+  if (li < ps.length) { ps[li].classList.add('show'); li++; }
+  if (li >= ps.length) $('next').textContent = 'I have a question…';
+}
+$('next').onclick = () => { if (li >= CFG.lines.length) show('s3'); else revealNext(); };
+
+// screen 3: the No button runs away, Yes grows
+let n = 0;
+const no = $('no'), yes = $('yes');
+function dodge(e) {
+  if (e) e.preventDefault();
+  n++;
+  no.textContent = CFG.noText[Math.min(n, CFG.noText.length - 1)];
+  yes.style.transform = `scale(${Math.min(1 + n * 0.13, 2.3)})`;
+  yes.style.margin = `0 ${Math.min(n * 6, 40)}px`;
+  no.classList.add('run');
+  const w = no.offsetWidth, h = no.offsetHeight, m = 16;
+  no.style.left = m + Math.random() * (innerWidth - w - 2 * m) + 'px';
+  no.style.top = m + Math.random() * (innerHeight - h - 2 * m) + 'px';
+}
+no.addEventListener('pointerenter', dodge);
+no.addEventListener('click', dodge);
+
+// celebration
+function burst() {
+  const set = ['❤️','💖','💕','✨','🌹','💗'];
+  for (let i = 0; i < 70; i++) {
+    const e = document.createElement('span');
+    e.textContent = set[i % set.length];
+    e.style.cssText = `position:fixed;left:50%;top:55%;font-size:${14+Math.random()*24}px;z-index:9;pointer-events:none`;
+    document.body.appendChild(e);
+    const a = Math.random() * 6.28, d = 140 + Math.random() * 360;
+    e.animate([
+      { transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+220}px)) rotate(${Math.random()*540}deg) scale(1)`, opacity: 0 }
+    ], { duration: 1800 + Math.random() * 1400, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => e.remove();
+  }
+}
+yes.onclick = () => { no.classList.remove('run'); show('s4'); burst(); setTimeout(burst, 900); setTimeout(burst, 1800); };
+$('more').onclick = burst;
+if (CFG.whatsapp) {
+  const t = $('tell'); t.style.display = '';
+  t.onclick = () => window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent('YES! ❤️ — ' + CFG.her)}`, '_blank');
+}
+            </script>
+        </body>
+    </head>
+</html>
